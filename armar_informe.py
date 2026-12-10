@@ -58,19 +58,22 @@ fp = sec.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
 campo(fp, "PAGE")
 
 # ---------------- Portada ----------------
-for _ in range(5): P("")
+doc.add_picture("recursos/utem.png", width=Inches(3.6)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.LEFT
+for _ in range(3): P("")
 P("TRABAJO FINAL · FUNDAMENTOS DE DATA SCIENCE", bold=True, size=11, color=VERDE)
 P("Predicción de la demanda de taxis amarillos de Nueva York", bold=True, size=26, after=4)
 P("Diseño e implementación de una solución de Data Science con datos de la Comisión de Taxis y Limusinas (TLC)", size=14, color=GRIS, after=30)
 P("Universidad Tecnológica Metropolitana", size=12, after=2)
-P("Fundamentos de data science · Sección 302", size=12, after=2)
+P("Fundamentos de Data Science · Sección 302", size=12, after=2)
 P("Profesor: Héctor Manuel Belmar Garrido", size=12, after=20)
-P("Integrantes: [completar nombres del grupo]", size=12, after=2)
+P("Integrantes:", size=12, after=2)
+for n_ in ("Agustín Zúñiga", "Bastián Alarcón", "Illam de las Riberas", "Daniel Tapia"): P(n_, size=12, after=0)
+P("", after=6)
 P("Fecha de entrega: [completar]", size=12)
 salto()
 
 # ---------------- Indice ----------------
-P("Índice", bold=True, size=18, after=8)
+_ip = P("Índice", bold=True, size=18, after=8); _ip.paragraph_format.page_break_before = True
 for n_ in ("TOC 1", "TOC 2"):
     try: stl = doc.styles[n_]
     except KeyError: stl = doc.styles.add_style(n_, 1)

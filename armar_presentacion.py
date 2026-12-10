@@ -56,10 +56,12 @@ def stat(s, x, y, w, grande, chico, fill=CARD, c1=INK, c2=GRIS):
 s = nueva("""[0:00 - 1:00] Buenos días. Somos el grupo de la sección 302 y les presentamos nuestro trabajo final de Fundamentos de Data Science: una solución completa para predecir la demanda de taxis amarillos de Nueva York.
 Trabajamos con datos reales y públicos de la Comisión de Taxis y Limusinas de la ciudad, la TLC, de enero de 2024. Todo lo que van a ver se ejecutó de verdad sobre una base de datos PostgreSQL con casi tres millones de viajes.
 Vamos a recorrer las cinco etapas del enunciado: el problema, las consultas SQL, la seguridad, la modelación y la implementación en Python.""", True)
-texto(s, 0.9, 1.0, 8, 0.4, "TRABAJO FINAL · FUNDAMENTOS DE DATA SCIENCE", 14, True, AMBAR)
-texto(s, 0.9, 2.2, 10.5, 2.2, ["Predicción de la demanda", "de taxis amarillos de Nueva York"], 48, True, BLANCO, name="Titulo")
-texto(s, 0.9, 4.5, 10.5, 0.8, "Una solución de Data Science con datos de la Comisión de Taxis y Limusinas (TLC)", 20, False, RGBColor(0xD1, 0xD5, 0xDB))
-texto(s, 0.9, 6.2, 11, 0.8, ["Universidad Tecnológica Metropolitana · Sección 302 · Profesor Héctor Manuel Belmar Garrido", "Integrantes: [completar]"], 14, False, RGBColor(0x9C, 0xA3, 0xAF))
+texto(s, 0.9, 1.9, 8, 0.4, "TRABAJO FINAL · FUNDAMENTOS DE DATA SCIENCE", 14, True, AMBAR)
+texto(s, 0.9, 2.5, 10.5, 2.0, ["Predicción de la demanda", "de taxis amarillos de Nueva York"], 48, True, BLANCO, name="Titulo")
+texto(s, 0.9, 4.6, 10.5, 0.8, "Una solución de Data Science con datos de la Comisión de Taxis y Limusinas (TLC)", 20, False, RGBColor(0xD1, 0xD5, 0xDB))
+texto(s, 0.9, 5.55, 11, 1.4, ["Fundamentos de Data Science · Sección 302 · Profesor Héctor Manuel Belmar Garrido", "Integrantes: Agustín Zúñiga, Bastián Alarcón, Illam de las Riberas y Daniel Tapia"], 16, False, RGBColor(0xD1, 0xD5, 0xDB))
+caja(s, 0.9, 0.55, 3.5, 1.0, BLANCO)
+s.shapes.add_picture("recursos/utem.png", Inches(1.0), Inches(0.62), height=Inches(0.86))
 caja(s, 10.3, 0.7, 2.2, 2.2, AMBAR, MSO_SHAPE.OVAL)
 texto(s, 10.3, 1.3, 2.2, 1.0, "2,87 M", 34, True, INK, PP_ALIGN.CENTER)
 texto(s, 10.3, 2.0, 2.2, 0.6, "viajes analizados", 14, False, INK, PP_ALIGN.CENTER)
