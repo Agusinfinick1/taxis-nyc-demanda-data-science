@@ -17,8 +17,17 @@ def CODE(txt, size=8):
         sh.set(qn("w:val"), "clear"); sh.set(qn("w:color"), "auto"); sh.set(qn("w:fill"), "F2F4F3"); pPr.append(sh)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
+_PB = [False]
 def salto():
-    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    _PB[0] = True
+_add_heading = doc.add_heading
+def _heading(txt, level=1):
+    h = _add_heading(txt, level)
+    if _PB[0] and level == 1:
+        h.paragraph_format.page_break_before = True
+    if level == 1: _PB[0] = False
+    return h
+doc.add_heading = _heading
 
 def campo(par, instr):
     for t, txt in (("begin", None), (None, instr), ("separate", None), ("end", None)):
@@ -120,7 +129,7 @@ resumen_q = {
  "Q2": "En días de semana la demanda sube desde las 6 de la mañana y alcanza su máximo a las 18 horas (6.941 viajes por hora en promedio). En fin de semana el máximo es a las 16 horas y la madrugada es mucho más activa que en días de semana.",
  "Q3": "Con lluvia hay algo menos de viajes por hora: 1 % menos en días de semana y 8 % menos en fin de semana. Pero las horas con lluvia son también más cálidas, así que el efecto está mezclado con la temperatura.",
  "Q4": "En Manhattan las tres zonas top tienen cada una un 5 % del barrio: la demanda está repartida. En Queens es al revés: JFK y LaGuardia concentran el 88 % de las recogidas del barrio.",
- "Q5": "Con tarjeta, el 95,3 % de los viajes tiene propina (22,6 % de la tarifa). En efectivo la propina registrada es 0: no significa que no se deje, sino que el taxímetro no la registra. Solo la propina con tarjeta es confiable.",
+ "Q5": "Los viajes Flex Fare (tipo de pago 0) tienen propina en el 41,5 %. Con tarjeta, el 95,3 % de los viajes tiene propina (22,6 % de la tarifa). En efectivo la propina registrada es 0: no significa que no se deje, sino que el taxímetro no la registra. Solo la propina con tarjeta es confiable.",
  "Q6": "Los aeropuertos y las zonas cercanas de Queens dejan el mayor ingreso por viaje: JFK 80,77 dólares y LaGuardia 66,35, contra 27,33 de promedio general.",
  "Q7": "Hay 8 zonas sin ningún viaje de recogida; 6 son de Staten Island, más dos zonas de islas turísticas de Manhattan. Es esperable: son zonas periféricas o sin acceso en taxi.",
 }
@@ -183,11 +192,11 @@ P("Antes de cargar se revisó el archivo con reglas simples de consistencia:")
 cal = pd.read_csv("resultados/calidad_reglas.csv")
 T(["Regla de calidad", "Casos", "% del total"], [[acc(r.regla), fmt(r.casos), f"{r.porcentaje:.2f} %".replace(".", ",")] for r in cal.itertuples()], [3.8, 1.3, 1.4])
 for o in ["No hay filas duplicadas y todas las zonas de los viajes existen en la tabla de zonas (integridad referencial).",
-          "Los 140.162 viajes sin dato de pasajeros, tipo de tarifa y recargos son exactamente los que tienen tipo de pago 0: todos los vacíos vienen del mismo tipo de registro. No se descartaron, porque no afectan la demanda por zona y hora; se tratan con COALESCE al consultar.",
+          "Los 140.162 viajes sin dato de pasajeros, tipo de tarifa y recargos son exactamente los que tienen tipo de pago 0 (viajes «Flex Fare», según el diccionario oficial): todos los vacíos vienen del mismo tipo de registro. No se descartaron, porque no afectan la demanda por zona y hora; se tratan con COALESCE al consultar.",
           "Se descartaron 96.903 viajes (3,27 %) por tener fecha fuera de enero de 2024, duración de 0 o de más de 5 horas, distancia de 0 o de más de 100 millas, tarifa menor o igual a cero, total sobre 500 dólares o propina negativa. Los umbrales de 5 horas, 100 millas y 500 dólares son decisiones nuestras: se eligieron para cortar valores imposibles sin tocar viajes largos legítimos, pero son ajustables.",
           "La propina en efectivo casi nunca se registra: solo 128 de los 439.191 viajes en efectivo del archivo original (0,03 %) la tienen.",
           "En el archivo de zonas, los códigos 264 y 265 traen el texto «N/A» como barrio. Pandas lo convertía en vacío; se corrigió para conservar el texto tal como viene en la fuente."]: B(o)
-P("Hay códigos que aparecen en los datos y que no pudimos confirmar con el diccionario oficial de la TLC: tipo de pago 0, tarifa 99 y proveedor 6. Se cargaron con la descripción «Sin confirmar» en lugar de inventar un significado.", italic=True)
+P("Las descripciones de los catálogos salen del diccionario de datos oficial de la TLC (versión del 5 de noviembre de 2026): proveedor 1 = Creative Mobile Technologies, 2 = Curb Mobility y 6 = Myle Technologies; tipo de pago 0 = Flex Fare; tarifa 99 = nulo o desconocido. En una primera carga el proveedor 2 figuraba como «VeriFone» y los códigos 0, 99 y 6 como «sin confirmar»; se corrigieron al verificar el diccionario. El mismo diccionario confirma que la propina se registra automáticamente solo con tarjeta y que las propinas en efectivo no se incluyen.", italic=True)
 
 doc.add_heading("3.2 Seguridad: usuarios, roles y privilegios", 2)
 P("Se aplicó el principio de mínimo privilegio: nadie recibe permisos por defecto (REVOKE a PUBLIC) y cada usuario recibe solo lo que necesita. Los permisos están en sql/04_seguridad.sql y los usuarios los crea seguridad_configurar.py.")
@@ -225,9 +234,8 @@ P("Con respaldo.py se hizo una copia con pg_dump en formato comprimido (66 MB, 1
 P("Limitación: el respaldo está en el mismo disco. Para que proteja de un desastre real debe copiarse a otro lugar, como una unidad externa o la nube.", italic=True)
 
 doc.add_heading("3.6 Uso ético y licencias", 2)
-for o in ["Los datos de viajes de la TLC son públicos y no contienen datos personales de pasajeros ni conductores. No verificamos sus términos de uso en detalle, y deben revisarse antes de cualquier uso fuera de lo académico.",
-          "El clima viene de Open-Meteo, gratuito para uso no comercial y con atribución (licencia CC BY 4.0). Se cita en las referencias.",
-          "Las contraseñas están en un archivo de texto local. Sirve para este trabajo; en producción se usaría un gestor de secretos."]: B(o)
+for o in ["Los datos de viajes de la TLC son públicos y no traen datos personales. Su página no define una licencia explícita y advierte que no garantiza su exactitud; los términos de nyc.gov dicen que el contenido es de la Ciudad y que su uso requiere permiso de la agencia. Aquí se usan como datos públicos con cita de la fuente; un uso comercial requeriría consultar a la TLC.",
+          "El clima viene de Open-Meteo, gratuito para uso no comercial y con atribución (licencia CC BY 4.0). Se cita en las referencias."]: B(o)
 salto()
 
 # ---------------- Etapa 4 ----------------
@@ -241,7 +249,7 @@ et4 = et4.replace('"Temperatura (°C), lluvia (mm) y viento (km/h)"],\n]',
 et4 = et4.replace('IMG("resultados/g0_diagrama_er.png", 6.2, "Figura 1. Diagrama entidad-relación.")',
  'IMG("resultados/g0_diagrama_er.png", 6.2, "Figura 1. Diagrama entidad-relación. Las tablas etl_registro y auditoria_zona son de control y no tienen claves foráneas.")')
 et4 = et4.replace('doc.add_heading("Etapa 4. Modelación", 1)', 'doc.add_heading("Etapa 4. Modelación", 1)\nP("Esta etapa tiene dos partes: la modelación de la base de datos (cómo se organizan los datos) y la modelación analítica (qué se aprende de ellos).")')
-et4 = re.sub(r'IMG\("([^"]+)", ([\d.]+),', lambda m: f'IMG("{m.group(1)}", {float(m.group(2))*0.82:.2f},', et4)
+et4 = re.sub(r'IMG\("([^"]+)", ([\d.]+),', lambda m: f'IMG("{m.group(1)}", {float(m.group(2))*0.74:.2f},', et4)
 exec(et4)
 salto()
 
@@ -306,12 +314,14 @@ for o in ["Ampliar a 12 meses o más para capturar estacionalidad, feriados y ev
           "Usar datos de clima por zona o por varias estaciones, y agregar eventos especiales de la ciudad.",
           "Incluir los demás servicios de la TLC (vehículos de alquiler y aplicaciones) para medir la demanda total y no solo la de taxis amarillos.",
           "Automatizar la carga mensual con el mismo proceso ETL y programar respaldos con copia fuera del equipo.",
-          "Confirmar con el diccionario de datos oficial los códigos que no pudimos verificar (tipo de pago 0, tarifa 99, proveedor 6) y revisar los términos de uso de los datos.",
+          "Consultar a la TLC los permisos de uso de los datos si el proyecto pasara del ámbito académico, y mantener los catálogos al día con cada nueva versión del diccionario de datos oficial.",
           "Extender la auditoría a otras tablas y usar un gestor de secretos en lugar de un archivo .env en un entorno real."]: B(o)
 
 # ---------------- Referencias ----------------
 doc.add_heading("Referencias", 1)
 for r in ["NYC Taxi & Limousine Commission. «TLC Trip Record Data». nyc.gov/site/tlc/about/tlc-trip-record-data.page (registros de taxis amarillos de enero de 2024 y tabla de zonas de taxi).",
+          "NYC Taxi & Limousine Commission. «Data Dictionary - Yellow Taxi Trip Records» (versión del 5 de noviembre de 2026). nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf.",
+          "City of New York. «Terms of Use». nyc.gov/main/terms-of-use.",
           "NYC Taxi & Limousine Commission. «About TLC». nyc.gov/site/tlc/about/about-tlc.page.",
           "Open-Meteo. «Historical Weather API». open-meteo.com/en/docs/historical-weather-api. Datos bajo licencia CC BY 4.0, gratuitos para uso no comercial.",
           "PostgreSQL Global Development Group. «PostgreSQL 17 Documentation». postgresql.org/docs/17.",

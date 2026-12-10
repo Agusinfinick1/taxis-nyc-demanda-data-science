@@ -1,6 +1,6 @@
 ﻿tipo_pago,viajes,tarifa_promedio_usd,propina_promedio_usd,porcentaje_con_propina,propina_sobre_tarifa_pct
 Tarjeta de credito,2297042,18.37,4.16,95.3,22.6
 Efectivo,422201,18.56,0.0,0.0,0.0
-Sin confirmar (codigo presente en los datos),115173,20.36,1.84,41.5,9.1
+Viaje Flex Fare,115173,20.36,1.84,41.5,9.1
 Disputa,22752,19.68,0.0,0.1,0.0
 Sin cargo,10553,17.03,0.01,0.1,0.0

@@ -113,11 +113,11 @@ numero(s, 4)
 s = nueva("""[6:00 - 7:30] Antes de analizar, revisamos la calidad de los datos, y encontramos tres cosas.
 Primero, no hay filas duplicadas y todas las zonas de los viajes existen en la tabla de zonas.
 Segundo, descartamos 96.903 viajes, el 3,27 %, por valores imposibles: fechas fuera del mes, duración de cero o de más de cinco horas, distancia de cero o de más de cien millas, tarifa no positiva, o totales sobre 500 dólares. Esos umbrales son decisiones nuestras y son ajustables.
-Tercero, 140.162 viajes venían con vacíos en pasajeros, tipo de tarifa y recargos. Descubrimos que son exactamente los de tipo de pago 0: todos los vacíos vienen del mismo tipo de registro. No los descartamos porque no afectan la demanda por zona y hora.
+Tercero, 140.162 viajes venían con vacíos en pasajeros, tipo de tarifa y recargos. Descubrimos que son exactamente los de tipo de pago 0, los viajes Flex Fare según el diccionario oficial: todos los vacíos vienen del mismo tipo de registro. No los descartamos porque no afectan la demanda por zona y hora.
 Un hallazgo curioso: la propina en efectivo casi no se registra, solo 128 de 439 mil viajes. Por eso solo la propina con tarjeta es confiable.""")
 titulo(s, "Calidad de datos: revisar antes de confiar")
 stat(s, 0.7, 1.8, 3.8, "96.903", "viajes descartados (3,27 %): valores imposibles")
-stat(s, 4.75, 1.8, 3.8, "140.162", "viajes con vacíos, todos del tipo de pago 0")
+stat(s, 4.75, 1.8, 3.8, "140.162", "viajes con vacíos, todos de tipo de pago 0 (Flex Fare)")
 stat(s, 8.8, 1.8, 3.8, "0", "filas duplicadas; todas las zonas existen")
 caja(s, 0.7, 4.1, 11.9, 2.5)
 texto(s, 1.0, 4.3, 11.3, 2.2, ["Reglas de descarte: fecha fuera de enero de 2024, duración de 0 o más de 5 horas, distancia de 0 o más de 100 millas, tarifa no positiva, total sobre 500 dólares.",
@@ -249,7 +249,7 @@ numero(s, 11)
 # ---------- 12 Conclusiones ----------
 s = nueva("""[18:30 - 20:00] Para cerrar. Construimos una solución completa y reproducible: tres fuentes integradas en una base PostgreSQL de 8 tablas, siete consultas SQL de negocio, seguridad con roles, auditoría y respaldo validado, un modelo predictivo y la implementación en Python. Todo se ejecutó sobre los datos reales.
 Lo que aprendimos: la demanda se concentra en pocas zonas y horas, y con la demanda reciente se puede predecir la próxima hora con un error cercano al 15 % en las zonas principales. El clima, con un mes y una sola estación, no mejoró la predicción, y lo declaramos como hallazgo, no como fallo.
-Las limitaciones: un solo mes de datos, el clima de un único punto, y solo taxis amarillos. Hay tres códigos de los datos, pago 0, tarifa 99 y proveedor 6, que no pudimos confirmar con el diccionario oficial.
+Las limitaciones: un solo mes de datos, el clima de un único punto, y solo taxis amarillos. Los códigos de los catálogos los verificamos con el diccionario de datos oficial de la TLC. Sobre el uso de los datos: la TLC no define una licencia explícita y no garantiza su exactitud.
 Como siguiente paso, ampliar a doce meses, usar clima por zona, incluir los demás servicios de la TLC y automatizar la carga mensual.
 Muchas gracias. Quedamos atentos a sus preguntas.""", True)
 texto(s, 0.9, 0.7, 11.5, 0.9, "Conclusiones", 38, True, BLANCO, name="Titulo")

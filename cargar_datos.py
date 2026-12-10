@@ -22,14 +22,13 @@ def registrar(con, fuente, leidas, descartadas, cargadas, detalle=""):
                      "VALUES (:f, :l, :d, :c, :t)"), dict(f=fuente, l=leidas, d=descartadas, c=cargadas, t=detalle))
 
 # ---- 2. Catalogos ----
-# Descripciones confirmadas en fuentes; los codigos presentes en los datos sin descripcion confirmada quedan marcados.
-SC = "Sin confirmar (codigo presente en los datos)"
-proveedor = pd.DataFrame({"vendor_id": [1, 2, 6], "nombre": ["Creative Mobile Technologies", "VeriFone", SC]})
+# Descripciones segun el diccionario de datos oficial de la TLC (version del 05-nov-2026).
+proveedor = pd.DataFrame({"vendor_id": [1, 2, 6], "nombre": ["Creative Mobile Technologies, LLC", "Curb Mobility, LLC", "Myle Technologies Inc"]})
 tipo_pago = pd.DataFrame({"payment_type_id": [0, 1, 2, 3, 4],
-                          "descripcion": [SC, "Tarjeta de credito", "Efectivo", "Sin cargo", "Disputa"]})
+                          "descripcion": ["Viaje Flex Fare", "Tarjeta de credito", "Efectivo", "Sin cargo", "Disputa"]})
 tipo_tarifa = pd.DataFrame({"ratecode_id": [1, 2, 3, 4, 5, 6, 99],
                             "descripcion": ["Tarifa estandar", "JFK", "Newark", "Nassau o Westchester",
-                                            "Tarifa negociada", "Viaje grupal", SC]})
+                                            "Tarifa negociada", "Viaje grupal", "Nulo o desconocido"]})
 with engine.begin() as con:
     for nom, df in (("proveedor", proveedor), ("tipo_pago", tipo_pago), ("tipo_tarifa", tipo_tarifa)):
         df.to_sql(nom, con, if_exists="append", index=False)
