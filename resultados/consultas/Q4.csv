@@ -1,0 +1,20 @@
+﻿barrio,posicion,zona,viajes,porcentaje_del_barrio
+Bronx,1,Mott Haven/Port Morris,436,7.6
+Bronx,2,Co-Op City,362,6.3
+Bronx,3,East Concourse/Concourse Village,300,5.2
+Brooklyn,1,Downtown Brooklyn/MetroTech,1292,5.8
+Brooklyn,2,Brooklyn Heights,1166,5.2
+Brooklyn,3,Fort Greene,1048,4.7
+EWR,1,Newark Airport,49,100.0
+Manhattan,1,Midtown Center,140065,5.4
+Manhattan,2,Upper East Side South,140059,5.4
+Manhattan,3,Upper East Side North,133890,5.2
+N/A,1,Outside of NYC,687,100.0
+Queens,1,JFK Airport,138270,53.7
+Queens,2,LaGuardia Airport,87649,34.0
+Queens,3,East Elmhurst,11861,4.6
+Staten Island,1,Arrochar/Fort Wadsworth,18,40.0
+Staten Island,2,South Beach/Dongan Hills,4,8.9
+Staten Island,2,Heartland Village/Todt Hill,4,8.9
+Staten Island,2,Saint George/New Brighton,4,8.9
+Unknown,1,N/A,9614,100.0

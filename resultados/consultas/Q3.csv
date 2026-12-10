@@ -1,0 +1,5 @@
+﻿tipo_dia,condicion,horas,viajes_promedio_por_hora,temperatura_promedio_c
+Dia de semana,Con lluvia,121,3826.0,3.6
+Dia de semana,Sin lluvia,431,3878.0,0.7
+Fin de semana,Con lluvia,58,3609.0,4.1
+Fin de semana,Sin lluvia,134,3910.0,-0.6

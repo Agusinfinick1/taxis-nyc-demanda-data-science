@@ -1,0 +1,10 @@
+﻿regla,casos,porcentaje
+Hora de inicio fuera de enero 2024,18,0.0
+Fin anterior o igual al inicio,870,0.03
+Duracion mayor a 5 horas,1814,0.06
+Distancia cero o mayor a 100 millas,60430,2.04
+Tarifa menor o igual a cero,38341,1.29
+Total mayor a 500 dolares,62,0.0
+Propina negativa,102,0.0
+Sin dato de pasajeros,140162,4.73
+Viajes con al menos una falla,212076,7.15

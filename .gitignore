@@ -1,0 +1,10 @@
+.env
+.venv/
+datos_crudos/
+respaldos/
+resultados/pdf_check/
+resultados/ppt_check/
+*.docx
+*.pdf
+*.pptx
+__pycache__/
