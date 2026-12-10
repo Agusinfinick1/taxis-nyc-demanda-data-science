@@ -30,7 +30,7 @@ def campo(par, instr):
 
 
 import re as _re
-_AC = [("tener mas taxis","tener más taxis"),("mas demand","más demand"),("Dia de","Día de"),("dia, en dias","día, en días"),("del dia","del día"),("segun","según"),("ningun","ningún"),
+_AC = [("Duracion","Duración"),("dolares","dólares"),("Sin dato de pasajeros","Sin dato de pasajeros"),("tener mas taxis","tener más taxis"),("mas demand","más demand"),("Dia de","Día de"),("dia, en dias","día, en días"),("del dia","del día"),("segun","según"),("ningun","ningún"),
        ("esta concentrada","está concentrada"),("cuanto cambia","cuánto cambia"),("Indice","Índice"),("indice","índice"),("credito","crédito"),("codigo","código"),
        ("Tarifa y propina segun","Tarifa y propina según"),("mas dem","más dem"),("(mas ","(más "),("mas ingreso","más ingreso"),("deja mas","deja más"),("Muestra cuanto","Muestra cuánto"),
        ("mas alla","más allá"),("Permite comparar","Permite comparar"),("revisar cobertura y calidad","revisar cobertura y calidad"),("esta concentrada","está concentrada"),
@@ -181,7 +181,7 @@ T(["Fuente", "Leídas", "Descartadas", "Cargadas"],
 doc.add_heading("Calidad de datos", 3)
 P("Antes de cargar se revisó el archivo con reglas simples de consistencia:")
 cal = pd.read_csv("resultados/calidad_reglas.csv")
-T(["Regla de calidad", "Casos", "% del total"], [[r.regla, fmt(r.casos), f"{r.porcentaje:.2f} %".replace(".", ",")] for r in cal.itertuples()], [3.8, 1.3, 1.4])
+T(["Regla de calidad", "Casos", "% del total"], [[acc(r.regla), fmt(r.casos), f"{r.porcentaje:.2f} %".replace(".", ",")] for r in cal.itertuples()], [3.8, 1.3, 1.4])
 for o in ["No hay filas duplicadas y todas las zonas de los viajes existen en la tabla de zonas (integridad referencial).",
           "Los 140.162 viajes sin dato de pasajeros, tipo de tarifa y recargos son exactamente los que tienen tipo de pago 0: todos los vacíos vienen del mismo tipo de registro. No se descartaron, porque no afectan la demanda por zona y hora; se tratan con COALESCE al consultar.",
           "Se descartaron 96.903 viajes (3,27 %) por tener fecha fuera de enero de 2024, duración de 0 o de más de 5 horas, distancia de 0 o de más de 100 millas, tarifa menor o igual a cero, total sobre 500 dólares o propina negativa. Los umbrales de 5 horas, 100 millas y 500 dólares son decisiones nuestras: se eligieron para cortar valores imposibles sin tocar viajes largos legítimos, pero son ajustables.",
